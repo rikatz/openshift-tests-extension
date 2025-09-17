@@ -22,6 +22,13 @@ example-tests:
 	# Do not set globally.
 	GO_COMPLIANCE_POLICY="exempt_all" go build -ldflags "$(LDFLAGS)" ./cmd/example-tests/...
 
+.PHONY: example-tests-k8s
+example-tests-k8s:
+	# GO_COMPLIANCE_POLICY="exempt_all" must only be used for test related binaries.
+	# It prevents various FIPS compliance policies from being applied to this compilation.
+	# Do not set globally.
+	GO_COMPLIANCE_POLICY="exempt_all" go build -ldflags "$(LDFLAGS)" ./cmd/example-tests-k8s/...
+
 framework-tests:
 	# GO_COMPLIANCE_POLICY="exempt_all" must only be used for test related binaries.
 	# It prevents various FIPS compliance policies from being applied to this compilation.
